@@ -19,52 +19,77 @@
 \setlist[enumerate]{leftmargin=*,itemsep=.22em,topsep=.35em}
 \setlist[itemize]{leftmargin=*,itemsep=.22em,topsep=.35em}
 \setcounter{tocdepth}{1}
+\clubpenalty=10000
+\widowpenalty=10000
+\displaywidowpenalty=10000
 \raggedbottom
-\title{Fuglede's conjecture in $\F_{17}^3$ and polar bounds for chord cones over prime fields}
+\title{Fuglede's conjecture in $\F_{17}^3$\\
+and polar bounds for chord cones over prime fields}
 \author{Qian Peng\thanks{Corresponding author. \href{mailto:qianpeng@student.unimelb.edu.au}{qianpeng@student.unimelb.edu.au}.} \and Peiwei Wu}
-\date{December 11, 2026}
+\date{12 December 2026}
 \begin{document}
 \maketitle
 \begin{abstract}
-We prove that a nonempty subset of $\F_{17}^3$ is spectral if and only if it tiles by translations. The two smallest unresolved cardinalities require different rigidity arguments. At size $68$, a four-term arithmetic progression forces at least $95$ balanced normals where weighted incidences allow at most $92$. At size $34$, parallel matchings and two integer inequalities exclude every possible number of balanced normals. Over an arbitrary odd prime field, let $F$ be a nonzero homogeneous equation of degree $b<p$ on the chord directions of a spectral set of size $kp$, with $2\le k<p$. If $s$ is the least degree of an affine equation on the set, then $b\ge k+2$, $2s-1\le b$, and $kp\le bs(b-s+1)$. Polarization also bounds capture by algebraic curves. At multiplier two we obtain plane-section and degree restrictions, including a strict improvement of the half-field plane cap at primes congruent to one modulo four. We exclude intermediate spectral sets on every affine quadric at $19$ and obtain a point-line incidence bound for the remaining elliptic model over general prime fields.
+We prove that a nonempty subset of $\F_{17}^3$ is spectral if and only if
+it tiles by translations. The proof combines geometry with exact finite
+searches. In the last case at size $68$, a four-term progression forces
+at least $95$ balanced normals, whereas weighted incidences allow at most
+$92$. At size $34$ the key constraints come from parallel matchings and
+the third moment of the plane counts.
+
+Let $S\subset\F_p^3$ be spectral of size $kp$, where $p$ is an odd prime
+and $2\le k<p$. Suppose a nonzero homogeneous form of degree $b<p$ vanishes
+on the chord directions of $S$. If $s$ is the least degree of a nonzero
+polynomial vanishing on $S$, then $b\ge k+2$, $2s-1\le b$ and
+$kp\le bs(b-s+1)$. We also bound plane sections at $k=2$.
+On $z^2-xy=\delta$ with $\delta$ a nonsquare we obtain
+$|S|=O(\gcd(k,p-1)\,p^{4/3})$. At $p=19$ we exclude intermediate
+spectral sets on every affine quadric.
 \end{abstract}
 
 \section{Introduction}
 \label{sec:intro}
-Let $V=\F_p^3$, with dual $V^*$. Fix a primitive $p$th root of unity $\zeta$.
-A nonempty set $X\subset V$ is \emph{spectral} with spectrum $Y\subset V^*$ if
-the characters $x\mapsto\zeta^{y(x)}$, $y\in Y$, form an orthogonal basis of
-$\mathbb C^X$. It \emph{tiles} if addition $X\times T\to V$ is bijective for some
-$T\subset V$. Fuglede posed the corresponding question for Euclidean domains
-\cite{Fuglede}. Finite groups played a central role in Tao's counterexamples
-\cite{Tao}. The prime-field plane satisfies the equivalence \cite{IMP}. In
-dimension four the examples of Aten et al.\ and Ferguson and Sothanaphan have
-size $2p$ at odd primes \cite{Aten,FergusonSothanaphan}.
-For cyclic groups of order $p^a q^b$, Song and Wang prove the equivalence
-using the two-prime structure \cite{SongWang}.
-In prime three-space the tiling and endpoint implications follow from Fourier
-inversion. The difficulty is to rule out a square character matrix of order
-$kp$, $2\le k<p$, whose frequencies and spatial points both lie in three-space.
+Let $V=\F_p^3$ and let $\zeta$ be a primitive $p$th root of unity.
+A nonempty set $X\subset V$ is \emph{spectral} with spectrum $Y\subset V^*$
+if the characters $x\mapsto\zeta^{y(x)}$, $y\in Y$, form an orthogonal basis
+of $\mathbb C^X$. It \emph{tiles} if addition $X\times T\to V$ is bijective
+for some $T\subset V$.
+
+Fuglede asked whether spectrality and translational tiling coincide for
+Euclidean domains \cite{Fuglede}. Finite groups played a central role in
+Tao's counterexamples \cite{Tao}. Over prime fields the equivalence holds
+in the plane \cite{IMP} and fails in dimension four at every odd prime.
+Aten et al.\ constructed four-dimensional counterexamples of size $2p$
+for $p\equiv3\pmod4$ \cite[Theorem~1.2(b)]{Aten}. Ferguson and Sothanaphan
+gave a construction valid for every odd prime
+\cite[Theorem~1.1]{FergusonSothanaphan}.
+
+In dimension three every tile is spectral. A spectral set that fails
+to tile would have size $kp$ with $2\le k<p$ (Section~\ref{sec:p1}).
+We call a spectral pair of this size \emph{intermediate} and $k$ its
+\emph{multiplier}. We rule out all such pairs at $p=17$.
 
 \begin{theorem}\label{thm:closure}
 A nonempty subset of $\F_{17}^{3}$ is spectral if and only if it tiles by translations.
 The occurring cardinalities are exactly $1,17,289,4913$.
 \end{theorem}
 
-The corresponding results through $7$ appear in
-\cite{Aten,Birklbauer,Fallon}. Ferguson and Iosevich treated $11$ using, in
-particular, polynomial constraints on parallel pencils \cite{FergusonIosevich}.
-Peng and Wu treated $13$ and proved degree bounds for small multipliers
-\cite{PengWu}. At $17$ the determinant obstruction of de~Launey and its
-prime-field specialization already rule out the odd nonsquares
-\cite{DeLauney,PengWu}. Malikiosis obtained a high-cardinality exclusion by
-linear programming \cite[Theorem~1.4]{Malikiosis}. Pullagurla's December
-preprint explicitly excludes all six multipliers from $11$ to $16$
-\cite[Corollary~4(1)]{Pullagurla}. The inequality $2r^3\le p^2$, for the
-defect $r=p-k$, accounts for five of the six. Pullagurla's second preprint
-gives a Hilbert-function and catalecticant restriction at the upper central
-size \cite[Theorem~2]{PullagurlaTwo}. A degree restriction there still allows a
-putative pair of size $153$.
+The equivalence was known for primes through $7$ \cite{Aten,Birklbauer,Fallon}.
+Ferguson and Iosevich settled the case $p=11$ using polynomial constraints
+on parallel plane counts \cite{FergusonIosevich}. Peng and Wu treated
+$p=13$ and obtained degree bounds for small multipliers
+\cite[Theorems~1 and~2]{PengWu}. Song and Wang proved the equivalence for cyclic groups of order
+$p^a q^b$ with distinct primes $p,q$ \cite{SongWang}. In prime three-space
+the relevant structure is the incidence geometry of points and planes.
+
+At $p=17$, the determinant obstruction of de~Launey in its prime-field
+form excludes the odd nonsquare multipliers \cite{DeLauney,PengWu}.
+Malikiosis obtained a high-cardinality exclusion by linear programming
+\cite[Theorem~1.4]{Malikiosis}. Pullagurla
+\cite[Corollary~4(1)]{Pullagurla} rules out all six multipliers from $11$
+through $16$. The simpler criterion $2(p-k)^3\le p^2$ of \cite[Theorem~2]{Pullagurla} covers only the last five. At size $153$, if the mixed moments vanish through degree $14$,
+Pullagurla's bound on the middle catalecticant rank of the degree-$15$
+moment form is $20$ \cite[Theorem~2(3)]{PullagurlaTwo}. The rank bound alone leaves this case open.
 
 \begin{center}\small
 \begin{tabular}{@{}llp{.46\linewidth}@{}}
@@ -74,28 +99,34 @@ $3,5,7,11$ & $51,85,119,187$ & Odd nonsquares \cite{DeLauney,PengWu}.\\
 $11,12,13,14,15,16$ & $187,204,221,238,255,272$ & Pullagurla's high-cardinality interval \cite{Pullagurla}.\\
 $6,8,9,10$ & $102,136,153,170$ & Profile energies and weighted pencil counts.\\
 $4$ & $68$ & Incidences through a four-term progression.\\
-$2$ & $34$ & A bound on parallel matchings and two integer inequalities.\\ \bottomrule
+$2$ & $34$ & Parallel matchings and the third moment.\\ \bottomrule
 \end{tabular}
 \end{center}
 
-The overlap at $187$ is intentional. We supply proofs at all fifteen
-multipliers. The six cases in the last three rows require information about
-how the plane-count profiles on one side fit together on the other.
-A list of admissible profiles considered one at a time loses precisely this
-information. Weak-tiling averages impose related restrictions in prime
-three-space \cite{Weak}. Here the pointwise compatibility of an entire pencil
-is essential. For example, the last size-$34$ argument still allows a planar
-projection with six balanced directions. It bounds how often the corresponding
-space configurations can occur.
+Both criteria in the first two rows exclude $187$ points. We give
+proofs for all fifteen multipliers. To see the difficulty in the last
+three rows, fix one member $S$ of a spectral pair. For each projective
+normal $[u]$, the $p$ parallel planes $u(x)=t$ give a count profile
+$n_u(t)$. Call $[u]$ \emph{balanced} if each count is $k$. Write $Z_S$
+for the balanced normals, $B_S$ for the others, and $D(S)$ for the
+projective directions of chords of $S$. Orthogonality gives
+$D(S)\subseteq Z_A$ for the other member $A$.
 
-For either member $S$ let $D(S)$ be its projective chord directions, $Z_S$ the
-normals with all $p$ parallel plane counts equal, and $B_S$ the complementary
-set of normals. The first nonzero homogeneous moment degree $d_S$ is defined
-in Section~\ref{sec:p1}. Its form vanishes on the chord directions of the
-\emph{other} member. A chord equation on $S$ is any nonzero homogeneous
-polynomial $F$ vanishing on $D(S)$. Its degree $b$ need not equal a moment
-degree. We use $s$ for the minimum affine equation degree on $S$ over
-$K=\overline{\F_p}$ and $h=\min(k,p-k)$ for the line cap.
+Testing each profile separately loses a geometric constraint. All
+profiles in a pencil come from the same planar projection. Within a
+pencil this restricts their coefficients. Across pencils we use the
+energies of the opposite member as weights, in the spirit of weak
+tiling \cite{Weak}. At size $34$, for instance, the local tests still
+allow six balanced directions in a projection. To rule out the remaining possibilities we also need a global bound.
+The geometry of parallel matchings shows that at most six projective
+lines meet $Z_A$ in a single point.
+
+The first nonzero homogeneous moment form of $A$, defined in
+Section~\ref{sec:p1}, vanishes on $D(S)$. We write $d_A$ for its degree.
+A \emph{chord equation} on $S$ is any nonzero homogeneous form vanishing
+on $D(S)$. Its degree $b$ need not equal $d_A$. Let $s$ be the least
+degree of a nonzero affine polynomial over $K=\overline{\F_p}$ vanishing
+on $S$, and put $h=\min(k,p-k)$, the line cap.
 
 \begin{theorem}[Polar bounds]\label{thm:polar}
 Let $p$ be an odd prime and $(S,A)$ either ordering of a spectral pair of size
@@ -120,24 +151,24 @@ sections of bounded-degree surfaces without geometric plane components.
 \end{enumerate}
 \end{theorem}
 
-The construction underlying Theorem~\ref{thm:polar} starts at each selected
-point $a$ with the cone $F(z-a)=0$. Its leading form does not depend on $a$.
+For Theorem~\ref{thm:polar}, translate the cone $F(z)=0$ to each
+$a\in S$. The leading form of $F(z-a)$ is independent of $a$.
 Cancellation among the translates therefore gives equations of smaller
 degree, and evaluation in degrees below $s$ controls which leading terms
 can occur. This produces a proper curve intersection on which the original
 chord condition can be used a second time.
 
 \begin{theorem}[Full normals and multiplier two]\label{thm:two}
-For every intermediate spectral pair over an odd prime the following hold.
+Let $(S,A)$ be an intermediate spectral pair over an odd prime $p$.
 A normal is called full when its counts belong to $\{0,p\}$.
 \begin{enumerate}[label=\textup{(\alph*)}]
 \item Each side has at most $k$ full normals. Opposite full normals cannot
 annihilate one another at $k=2,3$. At $k=2$ neither side has a full normal.
-\item At $k=2$ and $p\ge5$, every plane contains at most $(p+1)/2$ selected
+\item Suppose $k=2$ and $p\ge5$. Every plane contains at most $(p+1)/2$ selected
 points on either side. For $p\equiv1\pmod4$ the bound is $(p-1)/2$.
-For $p\equiv3\pmod4$, $p\ge101$, an injective pencil with $(p+1)/2$ balanced
+At least one side has a plane section of size at least five.
+If $p\equiv3\pmod4$ and $p\ge101$, an injective pencil with $(p+1)/2$ balanced
 normals has a projected point set centrally symmetric about its common center.
-The two sides cannot both have all plane sections of size at most four.
 \item At $k=2$, writing $n_u(t)=|\{x\in S:u(x)=t\}|$,
 \[
  \sum_{[u],t}(n_u(t)-2)^3=2p(p-2)(p-4)\equiv6\pmod {12}.
@@ -150,32 +181,36 @@ degrees are at most $\min\{(p+1)/2,p-1-\lceil p/5\rceil\}$.
 \end{enumerate}
 \end{theorem}
 
-Pullagurla already proved the absence of $p$-point planes at multiplier two
-for $p\ge5$ \cite[Proposition~7]{Pullagurla}. Our plane caps strengthen that
-conclusion. The distinction between the upper bounds in
-Theorem~\ref{thm:two}(d) and the lower bounds in Theorem~\ref{thm:polar}
-is important. The former concern moment forms. The latter apply to every
-equation on the same directions.
+At multiplier two, Pullagurla excluded $p$-point plane sections for
+$p\ge5$ \cite[Proposition~7]{Pullagurla}. Write $m=(p-1)/2$. For $p\ge11$,
+Wu and Peng bounded the size of every plane section by
+$2\lfloor(m+3)/2\rfloor$ \cite[Theorem~5]{WuPeng}.
+Theorem~\ref{thm:two}(b) lowers this bound by two in both residue classes,
+from $m+2$ to $m$ when $p\equiv1\pmod4$ and from $m+3$ to $m+1$ when
+$p\equiv3\pmod4$. The bound $d_S,d_A\le m+1$ and stronger upper bounds
+for large $p$ are also in \cite[Theorem~5]{WuPeng}. The lower bounds in
+Theorem~\ref{thm:two}(d) apply to \emph{every} chord equation.
 
 \begin{theorem}[Quadrics, ruled surfaces and spectra]\label{thm:surfaces}
-With $S,A,p,k,h$ as in Theorem~\ref{thm:polar}, the following hold.
+Let $(S,A)$ be an intermediate spectral pair of size $kp$ in $\F_p^3$, with $p$ odd and $h=\min(k,p-k)$.
 \begin{enumerate}[label=\textup{(\alph*)}]
-\item On $\Qd$, put $\gamma=\gcd(k,p-1)$. Let $I_p(n)$ be the largest
+\item Suppose $S\subset\Qd$ with $\delta$ a nonsquare. Put $\gamma=\gcd(k,p-1)$. Let $I_p(n)$ be the largest
 incidence count between $n$ distinct affine points and $n$ distinct affine
 lines in $\F_p^2$. Then
 \[
  2|D(A)|\le\gamma I_p(p+1),\qquad (k+1)(p-1)\le2\gamma I_p(p+1).
 \]
-In particular $|S|=O_\gamma(p^{22/15})$.
+Consequently $|S|$ and $|D(A)|$ are both $O(\gamma p^{4/3})$ by
+\cite[Theorem~1, (3)]{Lewko}.
 \item At $p=17,19$ no affine quadric contains an intermediate spectral set.
 \item On a cylinder $y=f(x)$ with $2\le d=\deg f<p$, one has
 $k\le2d^2\sqrt p$. On $z=xy+g(x)$, multiplier two is impossible for any
 function $g$. For $3\le d=\deg g<p$,
 \[
- k\le 1+\sqrt{2p/(p-2)}\,\Lambda_d
-     =O_d\bigl(p^{1-1/2^{d-2}}\bigr),
+ k\le 1+\sqrt{\frac{2p}{p-2}}\,
+                  \sqrt{p+(p-1)(d-3)\sqrt p}.
 \]
-where $\Lambda_d$ is given in Section~\ref{sec:rules}.
+Thus $k=O(\sqrt p)$ for $d=3$ and $k=O_d(p^{3/4})$ for fixed $d\ge4$.
 On $z=x^2y$ and its affine equivalents, $k^2\le6p$.
 On $z=a(x)y+g(x)$ with $\deg a\ge2$, degrees bounded by $D$,
 $|a(\F_p)|>(p-1)/2$ and $g\notin\operatorname{span}\{1,x,a,xa\}$, one has
@@ -190,16 +225,39 @@ $S'=\lambda S+c$, $\lambda\in\F_p^\times$.
 \end{enumerate}
 \end{theorem}
 
-The earlier affine-quadric bound of Peng and Wu is $O(p^{3/2})$ without a
-restriction on $\gamma$ \cite{PengWu}. The improvement for bounded $\gamma$
-uses the product identity on the elliptic model to obtain incidences in a
-plane over the prime field \cite{Stevens}. The finite proof at $19$ uses the
-same model, with a search on binary quadratics. The unrestricted problem
-at $19$, and the exclusion of multiplier two at all odd primes, remain open.
-At multiplier five, Section~\ref{sec:p11} gives additional restrictions at
-$19$ and $31$.
+Peng and Wu proved $|S|=O(p^{3/2})$ on every affine quadric,
+uniformly in $k$ \cite[Theorem~3]{PengWu}. On the elliptic model the
+product identity of Appendix~\ref{sec:appB} turns the problem into one
+about point-line incidences. For bounded $\gamma$, the estimate of
+Stevens and de~Zeeuw \cite{Stevens} gives exponent $22/15$ and Lewko's
+incidence theorem \cite{Lewko} gives $4/3$. The finite exclusions at
+$17$ and $19$ use the graph of binary quadratics directly.
 
+On the ruled surface $z=xy+g(x)$, each of the $p$ rulings carries
+exactly $k$ points. Comparing two rulings leads to the divided
+difference of $g$. For a polynomial of degree $3\le d<p$, two distinct rows
+of this array differ by a polynomial of degree $d-2$. Applying the Weil bound
+to the resulting character sums gives the exponent $3/4$ in
+Theorem~\ref{thm:surfaces}(c) for every fixed $d\ge4$. A nonlinear
+coefficient of $y$ also introduces dilations and requires a separate
+argument in Section~\ref{sec:rules}.
+
+Sections~\ref{sec:p2}--\ref{sec:p3} prove the polar bounds, and
+Sections~\ref{sec:p4}--\ref{sec:low} treat multiplier two.
+The proof at $17$ occupies Sections~\ref{sec:p5}--\ref{sec:p10}, with a
+separate clique bound in Section~\ref{sec:p7}. Section~\ref{sec:p11}
+studies multiplier five at $19$ and $31$. Sections~\ref{sec:p7}
+and~\ref{sec:rules} prove Theorem~\ref{thm:surfaces}. The unrestricted
+problem at $19$ and the exclusion of multiplier two over all odd prime
+fields remain open.
+
+\begingroup
+\makeatletter
+\renewcommand*\l@section{\vskip 3pt\@dottedtocline{1}{0pt}{1.65em}}
+\makeatother
 \tableofcontents
+\endgroup
+\clearpage
 
 
 \section{Fourier zeros, projection profiles and incidences}\label{sec:p1}
@@ -354,7 +412,7 @@ most $h$. Sum over components, allowing repeated counting at intersections. Sinc
 count of Appendix~\ref{sec:appA}, the resulting bound for a pure curve is $bD$. $\square$
 
 
-For fixed $k$, Wu and Peng give $d_A=o(p)$ uniformly over intermediate spectral pairs \cite{WuPeng}. The form
+For fixed $k$, Wu and Peng give $d_A=o(p)$ uniformly over intermediate spectral pairs \cite[Theorem~4]{WuPeng}. The form
 $P_{A,d_A}$ is a chord equation on $S$ by Section~\ref{sec:p1}. Thus a curve of degree $D$ captures at most
 $Dd_A=o(p)$ points for bounded $D$. A plane section of a surface without a plane component is a curve of
 degree at most the surface degree, counted with multiplicities. This proves Theorem~\ref{thm:polar}(c),
@@ -556,7 +614,7 @@ Maximize over $2\le a\le h$ with $c\ge1$, divide by $kp$, and substitute the res
 
 
 The argument at $k=2,3,4$ is given in Appendix~\ref{sec:appA}, which also recovers the $2k$ bound of Peng and
-Wu \cite{PengWu}. This completes Theorem~\ref{thm:polar}(a).
+Wu \cite[Theorem~2]{PengWu}. This completes Theorem~\ref{thm:polar}(a).
 
 
 \section{Full normals and two-point layers}\label{sec:p4}
@@ -684,7 +742,9 @@ The polynomials have degree at most $p-1$, so the identity on the field grid is 
 binomial coefficients are units. Distinct Vandermonde columns give degree at most $\rho =\nu -2=m-1$. For
 $1\le j\le \rho $, set $w_i=1/\prod_{\ell\ne i}(s_i-s_\ell)$. The entire nullspace in \eqref{eq:center2}
 consists of $c_{ij}=w_i A_j(s_i)$, $\deg A_j\le \rho -j$. This follows by taking the leading coefficient in
-Lagrange interpolation and comparing dimensions.
+Lagrange interpolation and comparing dimensions. For the corresponding argument at $p=11$ see Ferguson and Iosevich
+\cite[Lemma~8.4]{FergusonIosevich}. Here we combine these coefficient
+relations with the integer energy of the whole pencil.
 
 Write $a=n-2$ on a profile and $\chi(0)=0$ for the quadratic character. The vector $\beta_t=p^{-1}\sum_x
 a_x\chi(t-x)$ is integral. Indeed $\chi(z)\equiv z^m$ and $\sum a_x x^j=0\bmod p$ for $0\le j\le m$, by $\deg
@@ -876,7 +936,7 @@ The quadratic equals $21$ at $11$ and increases thereafter. This proves the cont
 
 The two smaller primes also have a Cauchy--Schwarz contradiction. At $p=5$, the half-field bound gives plane
 cap three, so $\sum_t n(t)^2\le3\sum_t n(t)=6p$ and $e\le2p$. At $p=7$ the moment bounds of
-Sections~\ref{sec:p1} and~\ref{sec:p4} gives $d=4>m=3$, so the local energy lemma makes each $e$ a multiple of
+Sections~\ref{sec:p1} and~\ref{sec:p4} give $d=4>m=3$, so the local energy lemma makes each $e$ a multiple of
 14. Plane cap four implies $e<4p=28$, since equality would require every level to have size zero or four,
 incompatible with total 14. Thus $e\le2p$ here as well. Using $V_2\le2pT$ in \eqref{eq:hist8} gives
 respectively $\sum C^2\le380,812$. These are strictly below $A^2/(4p-2)=450,1274$. This also specifies exactly
@@ -1017,7 +1077,7 @@ remaining four points of slack, we use the length of the intersection of two pla
 quartic is imposed.
 
 
-At 47 use the full system $V$ of homogeneous projective quartics through $S$. the higher-polar construction of
+At 47 use the full system $V$ of homogeneous projective quartics through $S$. The higher-polar construction of
 Section~\ref{sec:p2} supplies two coprime members. Moreover $\dim V\ge3$. As in the cubic-rank argument a
 binary septic would project to a noncollinear planar $p$-set with at most seven directions. For an essential
 ternary septic, degree-three differential rank at most two would give degree-six rank at most two by the
@@ -1119,8 +1179,7 @@ different points. This gives at least $17-q\ge12$ distinct factors. Consequently
 the degree-nine hypothesis.
 
 The absence of a full normal of $X$ gives $q_K\le17-1-\lfloor17/7\rfloor=14$ by Appendix~\ref{sec:appA}'s
-reduced-profile/rich-direction bound. Off factor lines $q_K\le9$. Write $n=|D(Y)|$. Counting incidences and
-ordered pairs on lines gives
+reduced-profile/rich-direction bound. Off factor lines $q_K\le9$. Write $n=|D(Y)|$. Counting incidences and ordered pairs on lines as in \eqref{eq:pA5} gives
 \begin{equation*}
 \sum_K(q_K-6)(q_K-9)=n^2-[1+(6+9-1)18]n+54\cdot307
                  \ \ge\ 2303/4.
@@ -1169,8 +1228,8 @@ corresponding multiplicity in place of $1_U$.
 
 For each $j\le \rho $, form all nondecreasing lists of positive weights of degrees $\le j$, of sum $H$, length
 at most $p$, with at least $j+2$ weights available in exact degree $j$. The length bound follows because each
-pencil has a balanced point. Lists need only be necessary conditions. If a pencil contains a full point, it
-has no other positive point. Call an injective pencil \textbf{ordinary} when $j=\rho $. All other injective
+pencil has a balanced point. These lists give necessary conditions. On an injective pencil a full point
+has weight $H$ and exhausts the sum, so all other weights vanish. Call an injective pencil \textbf{ordinary} when $j=\rho $. All other injective
 pencils are line factors of $P_{S,d_S}$, including the full pencils. There are at most $d_S$ exceptional
 pencils. If there were no ordinary injective pencil, the blocking set $B_{\rm opposite}$ would have at most
 $d_S<p+1$ points. A point outside such a set has $p+1$ lines through it, so it cannot be blocking.
@@ -1422,10 +1481,11 @@ stabilizer excludes an unexamined anchor. The enumeration checks the sums of orb
 $\binom{18}q$.
 
 
-\textbf{Simultaneous profiles.} Write $\nu $ for the number of unbalanced points on this pencil. Assume there
-is no full point on this pencil. Put a balanced direction at infinity and choose the nonconstant functionals
-as $L_i=x+s_i y$. Write $c_{ij}$ for the coefficient of $t^j$ of the $i$th reduced profile. For $j>0$ the
-projection identity gives
+\textbf{Simultaneous profiles.} Fix an injective projection of $S$ along
+$v$ and suppose that its pencil $K_v$ contains no full normal. Put
+$\nu=|K_v\cap B_S|$.
+Put a balanced direction at infinity and choose the nonconstant functionals
+as $L_i=x+s_i y$. Write $c_{ij}$ for the coefficient of $t^j$ of the $i$th reduced profile. For $j>0$ the argument of \eqref{eq:center2} gives
 \begin{equation*}
 \sum_i c_{ij}s_i^a=0\quad(0\le a\le j),\qquad
  c_{ij}=w_i A_j(s_i),\quad
@@ -1433,19 +1493,32 @@ projection identity gives
 \end{equation*}
 Indeed $\sum_iw_i s_i^a=0$ through $a=\nu -2$, by taking the leading coefficient in Lagrange interpolation.
 These vectors span the required nullspace by dimension. In grade zero $\sum c_{i0}=k(\nu -1)$ in the field.
-Over the integers the energies sum to $17k(17-k)$. If the maximum reduced degree is $\rho $, at least $\rho
-+2$ profiles have degree $\rho $. In the extremal case $\nu =\rho +2$, $A_\rho $ is a nonzero constant and
-$A_{\rho -1}$ is linear. Thus the centers $-c_{i,\rho -1}/(\rho c_{i\rho })$ are evaluations of one affine
-point. Translate it to the origin. In a nonextremal pencil one can still center the first two exact-degree
-profiles by a translation. Simultaneous dilation allows the leading coefficient at the first exact-degree
+
+The coefficient relations also hold for projections with multiplicities,
+by \eqref{eq:p3} with the multiplicity function in place of the indicator.
+For the integer energy constraint we use injectivity, which gives $C_S(v)=0$. Thus
+\eqref{eq:p1} becomes
+\[
+                   \sum_{u\in K_v}e_S(u)=17k(17-k).
+\]
+Let $\rho$ be the maximum reduced degree. At least $\rho+2$ profiles
+attain it by the Vandermonde relation. In the searches below $\rho\ge4$,
+so the relations apply in both grades $\rho$ and $\rho-1$.
+If $\nu=\rho+2$, then $A_\rho$ is a nonzero constant and $A_{\rho-1}$
+has degree at most one. Write $-A_{\rho-1}(s)/(\rho A_\rho)=a+bs$.
+The centers $-c_{i,\rho-1}/(\rho c_{i\rho})$ are therefore $L_i(a,b)$
+for all $i$. Translate $(a,b)$ to the origin.
+If $\nu>\rho+2$, the first two degree-$\rho$ profiles
+can still be centered together, since their two linear forms are independent. Simultaneous dilation allows the leading coefficient at the first exact-degree
 slope to be taken least in its coset of $\rho $th powers. Both transformations preserve the budget and all
 pencil identities.
 
 For fixed slopes and grade, retain matching prefixes (coefficients from top to bottom) of the allowed
-univariate profiles at each slope. Choose $\nu -1-j$ positions and try every still-possible coefficient value
-there. Interpolate $A_j$ and require a matching prefix at all remaining positions. Choosing the shortest lists
-first only changes the order. Stop a branch if the sums of the minimum and maximum compatible energies bracket
-no pencil budget. At grade zero test both the field constant identity and the exact energy budget. A surviving
+univariate profiles at each slope. For $j>0$, choose $\nu-1-j$ positions and try every coefficient value
+still possible there. These values determine $A_j$ by interpolation. Require
+a matching prefix at every other position. Trying the shortest lists first
+only changes the order. Discard a branch if the pencil budget lies outside
+the interval between the sums of the minimum and maximum compatible energies. At grade zero test both the field constant identity and the exact energy budget. A surviving
 configuration would satisfy necessary conditions only. In all the following rows there are \textbf{zero}
 configurations.
 
@@ -1637,7 +1710,9 @@ gives $m_t=1$ everywhere.
 The five-point cross attains the planar maximum for four directions. Four collinear points and a fifth point
 outside their line give the maximum for five directions. For a section cap $H$, maximizing $\sum_t
 n_u(t)^2-272$ with mass 68 fills as many entries to $H$ as possible and puts the remainder in one entry. For
-$H=5,8,9,12$ this gives $62,256,320,512$. The Newton lower bound at degree eight is $2d_X=16$. At degrees nine
+$H=5,8,9,12$ this gives $62,256,320,512$. The last value is a convenient upper bound from
+the cap alone. The sharper value $426$ above also uses the degree of the
+profile. The Newton lower bound at degree eight is $2d_X=16$. At degrees nine
 and ten the quadratic-character convolution gives $e=17\sum_t\beta_t^2$ for integers $\beta_t$ satisfying
 $\sum_t\beta_t=0$. Thus $34\mid e$, and the positive floors are 34 and 68, respectively.
 
@@ -1656,6 +1731,13 @@ permits either eight sextics or profiles all of degree at most five. The energy 
 alternatives.
 
 \subsection{Ten integer inequalities}
+
+The first two moments of $q$ control how the balanced normals lie on
+lines, but leave open where the energy is concentrated. The mixed sum
+$\sum_u q(u)e_X(u)$ in \eqref{eq:p9.3} fixes the cost of placing energy
+on lines with many balanced normals. We combine these totals so that
+each orientation contributes a nonnegative amount while their sum
+excludes a range of $z$.
 
 For an indicated range of $q$ and a row of coefficients $(a,b,c,d,h,f,g_1)$, use
 
@@ -1815,8 +1897,8 @@ This contradicts $z\le92$. It excludes $(8,8)$ and completes the theorem. $\squa
 \section{Thirty-four points and parallel matchings}\label{sec:p10}
 
 
-At this size both members are caps. A normal containing a large section therefore determines many different
-directions in a single projective line. We use that fact first to restrict every plane section, and then to
+At this size both members are caps. A large plane section therefore determines many chord
+directions on a single projective line. We use that fact first to restrict every plane section, and then to
 count the lines through just one balanced normal. The final incidence test treats all feasible moment-degree
 pairs together.
 
@@ -1880,19 +1962,64 @@ This finishes the proof. In particular $6\le d_X,d_Y\le8$. $\square$
 
 \subsection{Excluding first moment degree eight}
 
-Write $V_j(A)$ for the space of evaluations of polynomials through degree $j$ on $A$, and $H_A(j)$ for its
-dimension. The quadratic evaluation rank of either side is ten, by Section~\ref{sec:p7} and
-Appendix~\ref{sec:appB}. We first give the geometric separation estimates used in the proof.
+Write $V_j(A)$ for the space of evaluations on $A$ of polynomials of
+degree at most $j$, and put $H_A(j)=\dim V_j(A)$. For either member $S$
+we have $H_S(2)=10$. Otherwise a nonzero polynomial of degree at most
+two would vanish on $S$. For this assertion we use only the reduction
+in Appendix~\ref{sec:appB} and the exclusion of a $34$-clique in the
+unrestricted graph at $17$ in Section~\ref{sec:p7}. Neither argument
+uses the plane-section bounds proved below.
 
-* If $A$ is a planar arc, any $\min(|A|,2j+1)$ chosen points impose independent conditions through degree $j$. To separate one, pair the others with lines avoiding it and cover a leftover singleton with another such line.
-* In three dimensions, a cap $A$ of size at most $3j+1$, with at most $2j+1$ points per plane, also imposes independent conditions through degree $j$ for $j\ge1$. Fix the point $a$ to separate. Partition the vectors $x-a$, $x\ne a$, into $j$ linearly independent groups. For each group there is an affine plane through its endpoints and avoiding $a$ (prescribe value one on its independent vectors). The product separates $a$.
-* To justify the partition, every subcollection $T$ of the vectors has $|T|\le j\dim\langle T\rangle$, by the line, plane and total caps. In a direct sum of $j$ copies of the vector space, associate to each $v$ the space of $(c_1v,\ldots,c_jv)$. Any subfamily spans dimension at least its cardinality, so it admits independent representatives. For this linear Hall assertion, induct on the number of spaces. A nonempty proper subfamily attaining equality is solved first, and quotienting by its span preserves the inequalities for the others. If all proper nonempty inequalities are strict, choose one nonzero representative and quotient by its line. This reduces to the induction hypothesis. The one-space case is immediate. Expanding the nonzero exterior product of the representatives has a nonzero term assigning each vector to one summand, proving the partition.
+\begin{lemma}[Separation]\label{lem:separation}
+For $j\ge1$ we have $H_A(j)=|A|$ in either case below.
+\begin{enumerate}[label=\textup{(\alph*)}]
+\item $A$ is a planar arc of size at most $2j+1$.
+\item $A$ is a cap in three-space of size at most $3j+1$ with at most
+$2j+1$ points in any plane.
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+Fix $a\in A$. It suffices to find a polynomial of degree at most $j$
+which vanishes on $A\setminus\{a\}$ and is nonzero at $a$.
+In (a), pair the remaining points and take the product of the equations
+of their joining lines. No such line contains $a$. If one point remains,
+use another such line through it.
 
-If $A=S\cap\{g=0\}$ and $g$ has degree $k$, restriction and multiplication by $g$ give
+For (b), we partition the vectors $x-a$, $x\in A\setminus\{a\}$, into
+at most $j$ linearly independent groups. For each group a linear form
+can be prescribed to take value one on every vector of that group.
+The corresponding affine plane through the points $x$ avoids $a$,
+so the product of the plane equations separates $a$.
+
+To obtain the partition, observe that every subcollection $T$ of the
+vectors satisfies $|T|\le j\dim\langle T\rangle$. In dimensions one,
+two and three this follows from the line, plane and total bounds,
+respectively. In a direct sum of $j$ copies of the ambient space,
+associate to $v$ the subspace
+$W_v=\{(c_1v,\ldots,c_jv):c_i\in\F_{17}\}$.
+The sum of the $W_v$ for $v\in T$ has dimension $j\dim\langle T\rangle$.
+
+These dimension inequalities give independent representatives by
+induction on the number of subspaces. The cases of zero or one subspace
+are immediate. If a proper nonempty subfamily attains equality, choose
+its representatives first. In the quotient by its span the remaining
+inequalities follow by adjoining that subfamily to each test set.
+Otherwise choose any nonzero representative from one subspace and
+quotient by its line. Strictness for the remaining subfamilies absorbs
+the possible loss of one dimension. In either case lift the resulting
+representatives. Finally expand their nonzero exterior product by
+summands. A nonzero term assigns each vector to one summand, and the
+vectors assigned to any one summand are independent.
+\end{proof}
+
+Let $A=S\cap\{g=0\}$, where $\deg g=\ell$. Restriction from $V_j(S)$
+onto $V_j(A)$ is surjective. Its kernel contains the products of $g$
+with all polynomials of degree at most $j-\ell$. Since $g$ is nonzero
+on $S\setminus A$, this gives
 \begin{equation}\label{eq:p10.3}
-H_S(j)\ge H_A(j)+H_{S\setminus A}(j-k) \qquad(j\ge k).
+H_S(j)\ge H_A(j)+H_{S\setminus A}(j-\ell) \qquad(j\ge\ell).
 \end{equation}
-Moreover, the nonzero weights $g(x)$ on $S\setminus A$ annihilate all evaluations through degree $d_S-1-k$.
+Moreover, the weights $g(x)$ on $S\setminus A$ annihilate all evaluations through degree $d_S-1-\ell$.
 Consequently a nonempty complement cannot impose independent conditions in that degree.
 
 We will also use $|D(S)|\le127$ while both degrees are at most eight. Each line contains at most 15 directions
@@ -1904,10 +2031,11 @@ counting through one rational zero. The lines contribute at most $15l$. With no 
 suffices.
 
 Suppose now that $d_S=8$. The field dot product pairs $V_3(S)$ and $V_4(S)$ to zero, since every product has
-degree at most seven. Thus $H_S(3)+H_S(4)\le34$.
+degree at most seven. Thus $H_S(3)+H_S(4)\le34$. This is also the case $D=7$, $r=3$ of
+Pullagurla's evaluation bound \cite[Theorem~2(1)]{PullagurlaTwo}.
 
 \textbf{No two quadrics cover $S$.} For any nonzero quadric $g$ (degree at most two), its complement on $S$ is
-nonempty. It carries nonzero weights annihilating degrees through five. The separation estimate with $j=5$ and
+nonempty. It carries nonzero weights annihilating degrees through five. Lemma~\ref{lem:separation}(b) with $j=5$ and
 the plane cap nine shows that this complement has at least 17 points. If two quadrics cover $S$, their
 complements must therefore be disjoint 17-sets. Let $R$ be one of these complements. If four of $R$ lie in a
 plane, multiply its weights by the plane equation. The remaining nonempty support has at most 13 points and
@@ -2113,7 +2241,10 @@ and $\sum q(q-1)=z(z-1)$. From \eqref{eq:p1}, $\sum e=9758$ and
 \sum qe=\sum_{v\in Z_Y}\sum_{u\in K_v}e_X(u)
         =510z+17\cdot1122,
 \end{equation*}
-since all chords of $X$ are represented in $Z_Y$. Finally $\sum\sigma=6630/6=1105$ by Section~\ref{sec:p4}. Form the eight columns
+since all chords of $X$ are represented in $Z_Y$. Finally $\sum\sigma=6630/6=1105$ by Section~\ref{sec:p4}. At size $34$ the third moment thus gives one more fixed total.
+The last column below records the orientations that force a parallel
+matching. Their number is bounded by \eqref{eq:p10.1}, even though
+each of them is allowed by the local profile tests. Form the eight columns
 \begin{equation*}
 (1,\ q,\ q(q-1),\ e,\ qe,\ \sigma,\ \mathbf1_{e>0},\ \mathbf1_{q=1}).
 \end{equation*}
@@ -2242,7 +2373,7 @@ example at 31 would therefore have a harmonic four-direction line and at least f
 orientation. This argument does not exclude that case.
 
 
-\section{The elliptic quadric and the searches at seventeen and nineteen}\label{sec:p7}
+\section{The elliptic quadric and the searches at 17 and 19}\label{sec:p7}
 
 
 Appendix~\ref{sec:appB} reduces the affine-quadric problem to $z^2-xy=\delta$ with $\delta$ nonsquare. In the
@@ -2259,12 +2390,8 @@ over $\F_p$. Then
 2|D(A)|\le\gamma I_p(p+1),\qquad
       (k+1)(p-1)\le2\gamma I_p(p+1).
 \end{equation}
-In particular for bounded $\gamma$ the cardinality on the quadric is $O_\gamma(p^{22/15})$. At $k=2$ the bound
-on the \textbf{number of directions} improves to $O(p^{22/15})$. The explicit constants $1,2$ in \eqref{eq:p8}
-apply to the finite extremal function. The asymptotic consequence uses the absolute implied constant of the
-published incidence theorem.
 
-To prove this, use the root graph on the $p+1$ projective linear factors of binary quadratics. There is one
+To prove \eqref{eq:p8}, use the root graph on the $p+1$ projective linear factors of binary quadratics. There is one
 edge per chord direction of $A$. Write $F_u\overline{F_v}=C[u,v]^k$ on oriented edges, as proved in
 Appendix~\ref{sec:appB}, using a fixed representative vector for each vertex. For fixed $v$, all its neighbors
 have a prescribed class modulo $\F_p^\times$ in $\F_{p^2}^\times$, namely the class of $C/\overline{F_v}$.
@@ -2288,10 +2415,35 @@ the planar fiber bound in Appendix~\ref{sec:appB}. Therefore
 2(kp-1)\le\sum_v\max\{k-1,2\deg_E(v)-2\}
       \le(p+1)(k-1)+4|D(A)|.
 \end{equation*}
-This proves \eqref{eq:p8}. For equal numbers $n=p+1$ of points and lines, the Stevens--de Zeeuw incidence
-theorem \cite[Theorem~3]{Stevens} gives $I_p(n)\ll n^{22/15}$. Its field-size condition is $n^{11}\ll p^{15}$,
-and the balanced-size condition holds. When $k=2$, the two possible brackets at a vertex are opposite,
-retaining the harmonic restriction on pairs of common neighbors.
+After subtracting $(p+1)(k-1)$, the left side is $(k+1)(p-1)$.
+This proves \eqref{eq:p8}.
+
+\textbf{Incidence bounds.} For $n=p+1$ the point and line sets have equal
+size and $n^{11}\ll p^{15}$. Thus the theorem of Stevens and de~Zeeuw
+\cite[Theorem~3]{Stevens} gives $I_p(n)\ll n^{22/15}$, hence
+$|S|\ll\gamma p^{22/15}$. A sharper estimate is available here because
+the two sets are small relative to the characteristic. For $m$ distinct
+affine points and $n$ distinct affine lines over $\F_p$ with $mn\le p^3$,
+Lewko \cite[Theorem~1, (3)]{Lewko} bounds the number of incidences by
+$3(mn)^{2/3}+m+n$. Since $(p+1)^2\le p^3$ for every odd prime,
+\[
+ I_p(p+1)\le J_p,\qquad J_p=3(p+1)^{4/3}+2(p+1).
+\]
+Substituting in \eqref{eq:p8} gives
+\[
+ |D(A)|\le\frac{\gamma J_p}{2},\qquad
+ |S|=kp\le\frac{2p}{p-1}\gamma J_p-p.
+\]
+Both quantities are therefore $O(\gamma p^{4/3})$, with an absolute
+implied constant. In particular, $k=2$ gives $\gamma=2$ and
+$|D(A)|\le J_p$. The two possible brackets at a vertex are then opposite. In fact,
+if $u,u'$ are distinct common neighbors of $v,w$ with $v\ne w$, the
+ratios $[P_u,P_v]/[P_u,P_w]$ and $[P_{u'},P_v]/[P_{u'},P_w]$ have
+equal squares. They are distinct because the ratio is a projective
+coordinate. Thus they are negatives of one another, so the four points
+form a harmonic quadruple.
+The finite exclusions below use the root graph directly and are
+independent of either incidence theorem.
 
 \textbf{Complete quadric exclusion at 17.} Appendix~\ref{sec:appB} reduces the remaining quadric case to a
 spectrum of binary quadratics with every nonzero difference of nonzero square discriminant. We find no clique
@@ -2416,7 +2568,7 @@ Let $2\le d=\deg f<p$, take $J_i\subset\F_p$ with $|J_i|=k$, and set
 \begin{equation*}
 S=\{(i,f(i),s): i\in\F_p,\ s\in J_i\}.
 \end{equation*}
-No spectral hypothesis is needed in this section. In the direction chart $(1,m,l)$, let $L_m=\{l:[1:m:l]\notin
+No spectral hypothesis is needed for the missing-slope estimate below. In the direction chart $(1,m,l)$, let $L_m=\{l:[1:m:l]\notin
 D(S)\}$, $\beta_m=|L_m|/p$, and $\alpha=k/p$. Put $g_m(i)=f(i)-mi$. Call $m$ exceptional if $g_m$ permutes the
 field. Then
 \begin{equation}\label{eq:cyl1}
@@ -2522,26 +2674,40 @@ d^2(d-1)p^2/k^2$. Together these yield $k^2\le4d^3(d-1)p\le4d^4p$, as claimed. $
 \subsection{A pencil of varying ruling directions}
 
 
-\textbf{Linear ruling estimate.} Suppose $S$ is contained in $z=xy+g(x)$. Then $k=2$ is impossible for \textbf{any} function $g$. If $3\le d=\deg g<p$, put
-\begin{equation*}
-\Lambda_3=\sqrt p,\qquad
- \Lambda_d=\left[p+p(p-1)\left(\frac{d-3}{p}\right)^{1/2^{d-3}}\right]^{1/2}
- \quad(d\ge4).
-\end{equation*}
-Every intermediate spectral subset satisfies
+\textbf{Linear ruling estimate.} Suppose an intermediate spectral set
+$S$ lies on $z=xy+g(x)$. The multiplier $k=2$ is impossible for every
+function $g\colon\F_p\to\F_p$. For a polynomial $g$ of degree
+$3\le d<p$, put $R_{3,p}=0$ and, for $d\ge4$, set
+\[
+ R_{d,p}=\min\left\{(d-3)\sqrt p,\,
+             p\left(\frac{d-3}{p}\right)^{1/2^{d-3}}\right\}.
+\]
+Then
 \begin{equation}\label{eq:lin4}
-k\le 1+\sqrt{\frac{2p}{p-2}}\,\Lambda_d.
+ k\le 1+\sqrt{\frac{2p}{p-2}}\,\Lambda_d,\qquad
+ \Lambda_d=\sqrt{p+(p-1)R_{d,p}}.
 \end{equation}
-In particular the size is $O_d(p^{2-1/2^{d-2}})$ at fixed degree $d\ge3$. For a cubic the bound is $k\le1+\sqrt{2p^2/(p-2)}$.
+For a cubic this reads $k\le1+\sqrt{2p^2/(p-2)}$. For every fixed
+$d\ge4$ we obtain $k=O_d(p^{3/4})$ and $|S|=O_d(p^{7/4})$.
+The second term in the minimum gives the elementary estimate
+$k=O_d(p^{1-1/2^{d-2}})$ on its own. The two exponents agree at
+$d=4$, and the first improves the exponent for every fixed $d\ge5$.
+
+A normal that is constant on one ruling and balanced on $S$ uses
+its entire quota for that value on the ruling. No selected point on
+any other ruling can have the same value. The divided difference of
+$g$ turns these exclusions into disjointness of translates.
 
 \textbf{The partner and the projections of its layers.} The $p$ generating lines each carry precisely $k$
 points, written $(j,s,js+g(j))$ for $s\in J_j$. Accordingly $[0:1:i]\in D(S)$ for every $i$. The projection of
-the partner $A$ onto $(a_2,a_3)$ has multiplicity independent of $a_2$, by Fourier inversion. The plane cap
-makes every multiplicity zero or one. Thus, for a set $Z\subset\F_p$ of size $k$ and functions $b_z$,
+the partner $A$ onto $(a_2,a_3)$ has multiplicity independent of $a_2$, by Fourier inversion. On each plane $a_3=z$ the total is therefore a
+multiple of $p$ and at most $p$. Thus for some $k$-set $Z\subset\F_p$
+and functions $b_z\colon\F_p\to\F_p$,
 \begin{equation*}
 A=\{(b_z(t),t,z):z\in Z,\ t\in\F_p\}.
 \end{equation*}
-Each displayed layer has $p$ points, excluding $k=2$ by Theorem~\ref{thm:two}(a). More generally, on
+Each occupied layer has $p$ points, so $[0:0:1]$ is a full normal of $A$.
+This excludes $k=2$ by Theorem~\ref{thm:two}(a). More generally, on
 $z=a(x)y+g(x)$ saturation puts $|\operatorname{im}(a)|$ distinct directions on a single projective line. The
 pencil bound of Appendix~\ref{sec:appA} excludes $k=2$ whenever $|\operatorname{im}(a)|>p-1-\lfloor
 p/3\rfloor$, including every permutation $a$. Assume henceforth $k\ge3$.
@@ -2578,12 +2744,31 @@ the quota there. Thus for \textbf{every} $i\ne j$, including exceptional indices
 \end{equation}
 This follows by evaluating the normal on $(j,s,js+g(j))$. No point from a different line can take that value.
 
-\textbf{Fourier estimate for the divided difference.} Continue $G$ to the diagonal by its polynomial value
-$g'(i)$. For $u\ne0$ let $K_u(i,j)=\zeta^{uG(i,j)}$ as an unnormalized $p$-by-$p$ matrix. Its operator norm is
-at most $\Lambda_d$. In fact the difference $G(i,j)-G(i',j)$ for $i\ne i'$ has degree exactly $d-2$ in $j$,
-with leading coefficient $\operatorname{lc}(g)(i-i')$. For $d=3$ it is nonconstant linear, giving
-$K_uK_u^*=pI$. For degree $m=d-2\ge2$, any such row correlation is bounded in absolute value by
-$p((m-1)/p)^{1/2^{m-1}}$. To see this for a degree-$m$ phase $P$, iterated Cauchy--Schwarz gives
+\textbf{Fourier estimate for the divided difference.} The exclusions in
+\eqref{eq:lin6} concern only $i\ne j$. To obtain complete character
+sums, extend $G$ by its polynomial value $G(i,i)=g'(i)$ and account for
+the diagonal separately. For $u\in\F_p^\times$ let
+$K_u(i,j)=\zeta^{uG(i,j)}$, with no normalization. For $i\ne i'$,
+\[
+ (K_uK_u^*)_{ii'}=\sum_{j\in\F_p}\zeta^{P(j)},\qquad
+ P(j)=u\bigl(G(i,j)-G(i',j)\bigr).
+\]
+The top term of $g$ contributes
+$\operatorname{lc}(g)(j^{d-1}+ij^{d-2}+\cdots+i^{d-1})$ to $G(i,j)$.
+The $j^{d-1}$ terms cancel, as do the $j^{d-2}$ terms from the next
+coefficient of $g$. Thus $P$ has degree exactly $m=d-2$, with leading
+coefficient $u\operatorname{lc}(g)(i-i')\ne0$. Since $1\le m<p$,
+the degree is prime to $p$. The Weil bound for a nontrivial additive
+character \cite[Theorem~5.38]{LidlNiederreiter} gives
+\[
+               |(K_uK_u^*)_{ii'}|\le(m-1)\sqrt p=(d-3)\sqrt p.
+\]
+For $d=3$ this is the vanishing of a nonconstant linear sum, so
+$K_uK_u^*=pI$. For $d=4$ the bound is $\sqrt p$.
+
+For $m\ge2$ one can also bound the correlation by
+$p((m-1)/p)^{1/2^{m-1}}$ using only differencing.
+To see this for a degree-$m$ phase $P$, iterated Cauchy--Schwarz gives
 \begin{equation*}
 |\mathbb E_t\zeta^{P(t)}|^{2^r}\le
    \mathbb E_{h_1,\ldots,h_r}
@@ -2591,8 +2776,9 @@ $p((m-1)/p)^{1/2^{m-1}}$. To see this for a degree-$m$ phase $P$, iterated Cauch
 \end{equation*}
 Squaring the average groups the terms by $h=t'-t$. Each repetition applies Cauchy--Schwarz to the existing
 increments. For $r=m-1$ the last phase is nonconstant linear whenever every increment is nonzero, since $m<p$.
-The exceptional probability is at most $(m-1)/p$. The maximum absolute row sum of the Hermitian Gram matrix
-now gives the stated norm bound.
+The exceptional probability is at most $(m-1)/p$. The diagonal entries of the Gram matrix are $p$ and the off-diagonal
+entries have modulus at most $R_{d,p}$. Its maximum absolute row sum
+therefore gives $\|K_u\|_{\mathrm{op}}^2\le p+(p-1)R_{d,p}=\Lambda_d^2$.
 
 Sum the intersections in \eqref{eq:lin6} over all $i,j$, including the diagonal, and divide each size by $p$.
 The total is at most $B$ by \eqref{eq:lin6} and the diagonal bound $|U_i|/p$. In cyclic Fourier coordinates
@@ -2897,7 +3083,7 @@ two-dimensional intersection. A family of actual spectral pairs makes the differ
 three.
 
 
-For odd $p$ and a nonsquare $\nu$, use the Ferguson--Sothanaphan pair
+For odd $p$ and a nonsquare $\nu$, use the pair constructed by Ferguson and Sothanaphan \cite{FergusonSothanaphan}
 \begin{equation*}
 \begin{array}{ll}
  X_1(s)=(s^2,s,s,0),& X_2(s)=(\nu s^2,\nu s,s,1-\nu),\\
@@ -2915,7 +3101,7 @@ h(b^2-\nu c^2+ah),\qquad a(c^2-\nu b^2-4\nu ah)
 vanish on $D(X)$ and $D(Y)$, respectively. Within a branch the first factor vanishes. Between branches direct
 substitution kills the second factor. Thus a genuine cap of size $2p$ in dimension four has a cubic chord form
 for every odd $p$. The verifier checks every ordered-side balance histogram, the cap condition, and both
-cubics for $p=5,7,11,13,17$. \cite{FergusonSothanaphan}
+cubics for $p=5,7,11,13,17$.
 
 On both members of this pair the first nonzero moment has degree $m+1=(p+1)/2$. Below $m$, every monomial
 restricts on each branch to a univariate polynomial of degree $<p-1$, whose sum vanishes. At $m$ the only
@@ -3406,7 +3592,9 @@ minor lemma excludes full normals of $X$, so the pencil degree and rich-directio
 
 \subsubsection{Counting the factors}
 
-Put $n=|D|$. The identities $\sum_K q_K=(p+1)n$ and $\sum_K q_K(q_K-1)=n(n-1)$ give the quadratic incidence polynomial
+We use the incidence count of Ferguson and Iosevich
+\cite[Lemma~8.5]{FergusonIosevich}, retaining the number of distinct
+factor lines in the upper bound. Put $n=|D|$. The identities $\sum_K q_K=(p+1)n$ and $\sum_K q_K(q_K-1)=n(n-1)$ give the quadratic incidence polynomial
 
 \begin{equation}\label{eq:pA5}
 \sum_K(q_K-a)(q_K-b_0)
@@ -3496,7 +3684,7 @@ Appendix~\ref{sec:appA}, including the opposite-side assertion by symmetry.
 \section{Affine quadric models and the product identity}\label{sec:appB}
 
 
-For clarity we give the reduction to the elliptic model, following Peng and Wu \cite{PengWu}. In a split model
+We recall the reduction to the elliptic model from the proof of Peng and Wu \cite[Theorem~3]{PengWu}. In a split model
 the rulings constrain the partner before the geometry of a single quadric section enters. For the elliptic
 model the absence of rational affine lines turns an unbalanced tangent plane into a restriction on the
 discriminant of every difference in the spectrum.
@@ -3655,14 +3843,22 @@ used in Section~\ref{sec:p7}.
 \section*{Exact verification}
 
 
-The accompanying suite recomputes the finite inputs as integers, finite-field elements or rational numbers. At
-$17$ it enumerates the residue profiles, projective slope-set orbits, compatible simultaneous pencils and
-incidence inequalities used above. The independent-set color bound in the clique searches gives an exhaustive
-upper bound for each target. For the common-center calculation it normalizes each pair of positive sites and
-checks all matching negative sites at primes $p\equiv1\pmod4$ through $97$. The universal polar, character,
-intersection-theoretic and asymptotic bounds are proved analytically. Their finite algebra examples serve as
-controls.
+The \href{https://github.com/zxcipo753/fuglede-conjecture-in-f17-cubed-and-chord-cone-bounds/tree/main/verification}{companion programs}
+use integer, finite-field and rational arithmetic. At $17$ they enumerate
+the univariate profiles, projective orbits and simultaneous pencils,
+and check the local inequalities used in the incidence counts.
+The clique searches at $17$ and $19$ use colorings by independent sets
+to bound the size of each possible extension. In particular the
+unrestricted search at $17$ supplies the quadratic rank used in
+Section~\ref{sec:p10}. For the common-center calculation the programs
+normalize each pair of positive sites and test all matching negative
+sites at primes $p\equiv1\pmod4$ through $97$.
 
+The polar arguments, the character-sum estimates and the asymptotic
+bounds are analytic. The finite examples for these arguments are consistency
+checks. For instance, the test of \eqref{eq:pair8} on the four-dimensional
+examples uses $p=5,7$ and at most three basis vectors from each space
+for every $r+s\le p-1$.
 
 The decision routine for the pencil equations also has two acceptance controls. Let $Q_+,Q_-$ be the nonzero
 squares and nonsquares and put $R=((Q_+\cup\{0\})\times\{0\})\cup(\{0\}\times Q_-)$. Adjoin to $R$ either
@@ -3676,7 +3872,7 @@ $j=1,\ldots,5$. The count is zero independently of the character catalogue.
 
 
 \section*{Author contributions and use of AI}
-Qian Peng and Peiwei Wu conceived the research program, posed the problem, directed the proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, exact verification scripting, and manuscript drafting.
+Qian Peng and Peiwei Wu conceived the research program, shaped the mathematical framework and proof strategy, and take responsibility for the content of the paper. An AI assistant (Antigravity) contributed to proof exploration, verification scripting, and manuscript drafting.
 
 \begingroup\raggedright
 \bibliographystyle{plain}

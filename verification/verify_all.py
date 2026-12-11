@@ -2081,7 +2081,7 @@ def check_polarization_and_higher_polars():
 
 def check_conic_obstructions():
     """[3] smooth-conic Newton obstruction & twisted-cubic conic divisibility loss."""
-    # Part A: Proposition 6: X1 = {(s, s^2, 0)}, X2 = {(s, nu*s^2, 1)}
+    # Auxiliary two-parabola control. X1 = {(s, s^2, 0)}, X2 = {(s, nu*s^2, 1)}
     for p in (5, 7, 11, 13):
         sq = {(i * i) % p for i in range(1, p)}
         nu = next(x for x in range(2, p) if x not in sq)
@@ -2118,7 +2118,7 @@ def check_conic_obstructions():
 
         # Verify generic product R(T, u) over F_p[a] at b=1, c=(1-nu)a^2/(4*nu) (conic point):
         # We check via polynomial arithmetic in F_p[a][Z] at a = indeterminate (degree <= 2p)
-        # Equivalently check the exact identity from Prop 6 line 217 at a in F_{p^2} \ F_p (gamma^p != gamma)!
+        # Test the two-parabola identity at a in F_{p^2} \ F_p (gamma^p != gamma).
         # Construct F_{p^2} = F_p[w]/(w^2 - nu)
         def f2_add(u, v):
             return ((u[0] + v[0]) % p, (u[1] + v[1]) % p)
@@ -2172,7 +2172,7 @@ def check_conic_obstructions():
         exp_mid = f2_mul(((2 * (inv_nu - 1)) % p, 0), D)
         check(
             poly[m + 1] == exp_mid and poly[m + 1] != (0, 0),
-            f"Prop 6 extra Z^(m+1) term mismatch at p={p}",
+            f"Two-parabola control: extra Z^(m+1) term mismatch at p={p}",
         )
 
     # Part B: Translated twisted cubic X = A U (A + e_3), p = 11, 17 (p == 2 mod 3)
@@ -2225,7 +2225,7 @@ def check_conic_obstructions():
 
 
 def check_four_dim_fs_and_weighted_pairing():
-    """[4] 4D Ferguson-Sothanaphan Sidon energy, cubic on D(Y), and weighted pairing (8)."""
+    """[4] 4D Ferguson-Sothanaphan Sidon energy, cubic on D(Y), and weighted pairing (15.2)."""
     for p in (5, 7, 11):
         sq = {(i * i) % p for i in range(1, p)}
         nu = next(x for x in range(2, p) if x not in sq)
@@ -2262,7 +2262,7 @@ def check_four_dim_fs_and_weighted_pairing():
                 f"4D FS {name} must be Sidon with E={2 * N * N - N}, got {energy}",
             )
 
-        # Check weighted pairing identity (8) at p = 5, 7 through order e = p - 1
+        # Section 15.3, (15.2). Check the four-dimensional examples at p = 5, 7.
         if p <= 7:
             e = p - 1
             fact = [1] * (e + 1)
@@ -2335,7 +2335,7 @@ def check_four_dim_fs_and_weighted_pairing():
                 ]
                 perp[r] = nullspace_F_p(rows, N)
 
-            # Test eq. (8) for ALL pairs (r, s) with r + s <= e on basis vectors (sample first 3 per space)
+            # For each r + s <= p - 1, use up to the first three basis vectors per space.
             for r in range(e + 1):
                 for s in range(e + 1 - r):
                     sign = 1 if (r % 2 == 0) else (p - 1)
@@ -2381,7 +2381,7 @@ def check_four_dim_fs_and_weighted_pairing():
                                 rhs = (2 * (sf * sg - sfg)) % p
                             check(
                                 lhs == rhs,
-                                f"Prop 7 eq (8) failed at p={p}, r={r}, s={s}",
+                                f"Weighted pairing (15.2) failed at p={p}, r={r}, s={s}",
                             )
 
     print(
@@ -2390,7 +2390,7 @@ def check_four_dim_fs_and_weighted_pairing():
 
 
 def check_third_moment_light_planes_and_exterior_identities():
-    """[5] X_J light-plane control, exact third-moment (10), & exterior identities."""
+    """[5] Light planes (Section 15.1), third moment (Section 5), exterior-point controls (Section 14.4)."""
     for p, k in ((7, 2), (11, 3), (13, 4)):
         J = list(range(k))
         X = [(i, (i * i) % p, (i * i * i + a) % p) for i in range(p) for a in J]
@@ -2470,7 +2470,7 @@ def check_third_moment_light_planes_and_exterior_identities():
         E_J = (2 * k * k * k + k) // 3
         check(E_X == (2 * p * p - p) * E_J, f"E(X_J) exact formula mismatch at p={p}")
 
-    # Check exact polynomial identities for ALL (p, k)
+    # Auxiliary identities for (14.9) at primes p <= 50 and 2 <= k < p.
     for p in primes_up_to(50):
         for k in range(2, p):
             N = k * p
@@ -2478,35 +2478,36 @@ def check_third_moment_light_planes_and_exterior_identities():
             T = N * (p * p - k)
             R = N * (N - k)
             # Whole-space sum: (p-1)*N*T == (p^3 - N)*R
-            check((p - 1) * N * T == (p**3 - N) * R, "Prop 8.1 whole-space identity")
+            check((p - 1) * N * T == (p**3 - N) * R, "Exterior-point control (14.9): whole-space identity")
             # Plane identity pieces: p*M - T == -R and N*(T - M) == p^2 * R
             check(
-                p * M - T == -R and N * (T - M) == p * p * R, "Prop 8.1 plane identity"
+                p * M - T == -R and N * (T - M) == p * p * R, "Exterior-point control (14.9): plane identity"
             )
             # Squared sum: V_A coefficient == 0 AND (p^3 - N)*R^2 == N*(k-1)*T^2 + T*M^2
             check(
                 (p - 1) * N - N * (k - 1) - M == 0,
-                "Prop 8.1 V_A coefficient must cancel to 0",
+                "Exterior-point control (14.9): V_A coefficient must cancel to 0",
             )
             check(
                 (p**3 - N) * R * R == N * (k - 1) * T * T + T * M * M,
-                "Prop 8.1 squared sum identity",
+                "Exterior-point control (14.9): squared sum identity",
             )
 
     print("[5] PASS: X_J light-plane & third moment and exterior identities")
 
 
 def check_ruled_surfaces_tree_test_and_box_paraboloids():
-    """[6] & 6.3 affine energy, 6-cycle tree failure, wheel, & box-paraboloid collinearity."""
-    # Thm 6.2 arithmetic check: for k >= 8 and k^2 > 6p, (k-2)^2*(k-3 + 2/p) > 2*p*k
+    """[6] Sections 14.3 and 13.1, with auxiliary wheel and box-paraboloid checks."""
+    # Theorem 4(c), Section 14.3. For primes p <= 200, 8 <= k < p and k^2 > 6p,
+    # check (k-2)^2*(k-3 + 2/p) > 2*p*k.
     for p in primes_up_to(200):
         for k in range(8, p):
             if k * k > 6 * p:
                 lhs = Fraction((k - 2) ** 2, 1) * (Fraction(k - 3, 1) + Fraction(2, p))
                 rhs = Fraction(2 * p * k, 1)
-                check(lhs > rhs, f"Thm 6.2 inequality failed at p={p}, k={k}")
+                check(lhs > rhs, f"Theorem 4(c), Section 14.3, quadratic slope inequality failed at p={p}, k={k}")
 
-    # section 9 exact affine-group convolution energy check: p=11, a(x)=x^2, g(x)=x^4, (i, i')=(1, 2)
+    # Section 14.3, after (14.8). Affine-group convolution energy at p=11, a(x)=x^2, g(x)=x^4, (i, i')=(1, 2)
     p = 11
     i1, i2 = 1, 2
     maps = []
@@ -2535,7 +2536,7 @@ def check_ruled_surfaces_tree_test_and_box_paraboloids():
         f"affine convolution check failed: sum_r2={sum_r2}, max_nonid={max_nonid}",
     )
 
-    # section 7 6-cycle 0,1,2,3,5,inf,0 fails all-cycle product test at every p >= 7
+    # Section 13.1. Test the cycle 0,1,2,3,5,inf,0 for primes from 7 through 97.
     cyc = [0, 1, 2, 3, 5, None]
     for p in primes_up_to(97):
         if p < 7:
@@ -2559,7 +2560,7 @@ def check_ruled_surfaces_tree_test_and_box_paraboloids():
             f"6-cycle test failed at p={p}",
         )
 
-    # section 8 box-paraboloid collinearity counterexample at q=5, p=13 & universal q < p <= (q-1)^2
+    # Auxiliary box-paraboloid collinearity example at q = 5, p = 13.
     # Concrete q=5, p=13, z = x^2 + 2 y^2 mod 5
     q, p = 5, 13
     pts_5_13 = [(0, 0, 0), (3, 0, (3 * 3) % 5), (4, 0, (4 * 4) % 5)]
@@ -2570,7 +2571,7 @@ def check_ruled_surfaces_tree_test_and_box_paraboloids():
         "concrete q=5,p=13 collinear triple",
     )
 
-    # Universal construction for all odd prime pairs q < p <= (q-1)^2 up to q <= 13
+    # Check odd prime pairs q < p <= (q-1)^2 with q <= 13.
     small_odd_primes = primes_up_to(149)
     pairs_checked = 0
     for q in primes_up_to(13):

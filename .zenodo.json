@@ -1,6 +1,6 @@
 {
   "title": "Fuglede's conjecture in F_17^3 and polar bounds for chord cones over prime fields",
-  "description": "<p>We prove the spectral-tiling equivalence for every nonempty subset of the three-dimensional vector space over the field of seventeen elements. The possible cardinalities are 1, 17, 289 and 4913. Weighted pencil incidences and four-term progressions rule out sets of size 68. At size 34, restrictions on parallel matchings lead to two incompatible incidence inequalities.</p><p>Over an arbitrary odd prime field, let a spectral pair have size kp, let b be the degree of a homogeneous chord equation on one member, and let s be its minimum affine surface degree. Translated cones and their polars give b &ge; k + 2, 2s - 1 &le; b and kp &le; bs(b - s + 1). They also bound intersections with space curves. At multiplier two we obtain a half-field plane-section bound, sharpened when p is one modulo four, and lower bounds on chord degrees. We exclude every affine quadric over the field of nineteen elements as a carrier of an intermediate spectral set. An elliptic-quadric incidence estimate and bounds for ruled surfaces and distinct spectra hold over general prime fields.</p>",
+  "description": "<p>A nonempty subset of the three-dimensional vector space over the field of 17 elements is spectral if and only if it tiles by translations. The possible cardinalities are 1, 17, 289 and 4913. At size 68 a four-term progression forces at least 95 balanced normals, while weighted incidences allow at most 92. At size 34 the proof combines parallel matchings with the third moment of the plane counts.</p><p>Let S be a spectral set of size kp in three dimensions over an odd prime field, with 2 ≤ k &lt; p. Suppose a nonzero homogeneous polynomial of degree b &lt; p vanishes on the chord directions of S. If s is the minimum degree of a nonzero polynomial vanishing on S, then b ≥ k + 2, 2s − 1 ≤ b and kp ≤ bs(b − s + 1). The paper also bounds plane sections at multiplier two and excludes intermediate spectral sets on every affine quadric over the field of 19 elements.</p><p>This revision strengthens two bounds. On the elliptic quadric z² − xy = δ with δ a nonsquare, the size of S and the number of chord directions of its spectrum are both O(γ p<sup>4/3</sup>), where γ = gcd(k, p − 1). On z = xy + g(x), the Weil bound gives k = O<sub>d</sub>(p<sup>3/4</sup>) for each fixed polynomial degree 4 ≤ d &lt; p, improving the exponent for d ≥ 5. For cubics the bound remains O(√p).</p>",
   "upload_type": "publication",
   "publication_type": "preprint",
   "creators": [
@@ -15,8 +15,8 @@
       "affiliations": []
     }
   ],
-  "publication_date": "2026-12-11",
-  "version": "1.0.0",
+  "publication_date": "2026-12-12",
+  "version": "2.0.0",
   "keywords": [
     "Fuglede conjecture",
     "finite fields",
@@ -31,10 +31,10 @@
   "access_right": "open",
   "related_identifiers": [
     {
-      "identifier": "https://github.com/zxcipo753/fuglede-conjecture-in-f17-cubed-and-chord-cone-bounds/releases/tag/v1.0.0",
+      "identifier": "https://github.com/zxcipo753/fuglede-conjecture-in-f17-cubed-and-chord-cone-bounds/releases/tag/v2.0.0",
       "relation": "isSupplementTo",
       "scheme": "url"
     }
   ],
-  "doi": "10.5281/zenodo.25093218"
+  "doi": "10.5281/zenodo.25095494"
 }
