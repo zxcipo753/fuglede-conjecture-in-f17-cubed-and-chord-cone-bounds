@@ -1,0 +1,40 @@
+{
+  "title": "Fuglede's conjecture in F_17^3 and polar bounds for chord cones over prime fields",
+  "description": "<p>We prove the spectral-tiling equivalence for every nonempty subset of the three-dimensional vector space over the field of seventeen elements. The possible cardinalities are 1, 17, 289 and 4913. Weighted pencil incidences and four-term progressions rule out sets of size 68. At size 34, restrictions on parallel matchings lead to two incompatible incidence inequalities.</p><p>Over an arbitrary odd prime field, let a spectral pair have size kp, let b be the degree of a homogeneous chord equation on one member, and let s be its minimum affine surface degree. Translated cones and their polars give b &ge; k + 2, 2s - 1 &le; b and kp &le; bs(b - s + 1). They also bound intersections with space curves. At multiplier two we obtain a half-field plane-section bound, sharpened when p is one modulo four, and lower bounds on chord degrees. We exclude every affine quadric over the field of nineteen elements as a carrier of an intermediate spectral set. An elliptic-quadric incidence estimate and bounds for ruled surfaces and distinct spectra hold over general prime fields.</p>",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "creators": [
+    {
+      "name": "Peng, Qian",
+      "orcid": "0009-0009-2486-2485",
+      "affiliations": []
+    },
+    {
+      "name": "Wu, Peiwei",
+      "orcid": "0009-0008-3096-1669",
+      "affiliations": []
+    }
+  ],
+  "publication_date": "2026-12-11",
+  "version": "1.0.0",
+  "keywords": [
+    "Fuglede conjecture",
+    "finite fields",
+    "spectral sets",
+    "translational tilings",
+    "chord directions",
+    "polar derivatives",
+    "affine quadrics",
+    "finite geometry"
+  ],
+  "license": "cc-by-4.0",
+  "access_right": "open",
+  "related_identifiers": [
+    {
+      "identifier": "https://github.com/zxcipo753/fuglede-conjecture-in-f17-cubed-and-chord-cone-bounds/releases/tag/v1.0.0",
+      "relation": "isSupplementTo",
+      "scheme": "url"
+    }
+  ],
+  "doi": "10.5281/zenodo.25093218"
+}

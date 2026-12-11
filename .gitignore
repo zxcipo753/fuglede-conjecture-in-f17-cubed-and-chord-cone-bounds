@@ -1,0 +1,12 @@
+.DS_Store
+__pycache__/
+*.py[cod]
+/paper/*.aux
+/paper/*.bbl
+/paper/*.blg
+/paper/*.log
+/paper/*.out
+/paper/*.toc
+/paper/*.xdv
+/paper/main.pdf
+fuglede-conjecture-in-f17-cubed-and-chord-cone-bounds-*.tar.gz
